@@ -1,0 +1,26 @@
+{"q": "where is the append only file replayed at startup and a torn write repaired", "expect": ["tinyredis/internal/aof/aof.go::Load"]}
+{"q": "group commit write buffered commands to disk before replying", "expect": ["tinyredis/internal/aof/aof.go::Flush", "tinyredis/internal/aof/aof.go::flushLocked"]}
+{"q": "compact the log by writing a snapshot and renaming it atomically", "expect": ["tinyredis/internal/aof/aof.go::Rewrite"]}
+{"q": "lock multiple shards in sorted order to avoid deadlock", "expect": ["tinyredis/internal/store/store.go::lockKeys"]}
+{"q": "randomly sample keys with a ttl and delete expired ones in the background", "expect": ["tinyredis/internal/store/store.go::ActiveExpire"]}
+{"q": "lazy expiry when a key is read", "expect": ["tinyredis/internal/store/store.go::lookup", "tinyredis/internal/store/store.go::expired"]}
+{"q": "parse a RESP array of bulk strings from the client", "expect": ["tinyredis/internal/resp/resp.go::ReadCommand"]}
+{"q": "redis glob pattern matching for KEYS", "expect": ["tinyredis/internal/store/commands.go::Glob"]}
+{"q": "SET command options NX XX EX PX KEEPTTL", "expect": ["tinyredis/internal/store/commands.go::cmdSet"]}
+{"q": "increment a counter and detect integer overflow", "expect": ["tinyredis/internal/store/commands.go::incrBy"]}
+{"q": "ring buffer deque push front", "expect": ["tinyredis/internal/store/deque.go::PushFront", "tinyredis/internal/store/deque.go::grow"]}
+{"q": "flush replies only when the client has no more pipelined input", "expect": ["tinyredis/internal/server/server.go::handle"]}
+{"q": "rebuild agent state by replaying the event log", "expect": ["durable-agent/agent/runner.py::replay"]}
+{"q": "what happens to a side effecting tool that was interrupted mid execution", "expect": ["durable-agent/agent/runner.py::Agent._run_tool"]}
+{"q": "exponential backoff with full jitter", "expect": ["durable-agent/agent/retry.py::RetryPolicy.delay", "durable-agent/agent/retry.py::RetryPolicy"]}
+{"q": "classify http 429 and 5xx as retryable errors", "expect": ["durable-agent/agent/llm.py::_classify_http"]}
+{"q": "kill the process at a named point to test crash recovery", "expect": ["durable-agent/agent/faults.py::crash_point"]}
+{"q": "append an event with the next sequence number in a transaction", "expect": ["durable-agent/agent/store.py::EventStore.append"]}
+{"q": "full text search over long term memories with fts5", "expect": ["durable-agent/agent/memory.py::Memory.search"]}
+{"q": "convert tool results into anthropic tool_result blocks", "expect": ["durable-agent/agent/llm.py::AnthropicLLM.to_wire"]}
+{"q": "send a message exactly once using an idempotency key", "expect": ["durable-agent/agent/tools.py::send_message"]}
+{"q": "reciprocal rank fusion of two rankings", "expect": ["hybrid-rag/rag/fusion.py::rrf"]}
+{"q": "bm25 scoring with an inverted index", "expect": ["hybrid-rag/rag/bm25.py::BM25Index.scores", "hybrid-rag/rag/bm25.py::BM25Index"]}
+{"q": "paired bootstrap confidence interval for the difference between two systems", "expect": ["hybrid-rag/rag/evaluate.py::paired_bootstrap"]}
+{"q": "weak supervision training pairs from the first sentence of a docstring", "expect": ["hybrid-rag/rag/rerank.py::make_training_pairs"]}
+{"q": "refuse to answer when retrieval finds no evidence", "expect": ["hybrid-rag/rag/generate.py::answer"]}

@@ -1,0 +1,19 @@
+[project]
+name = "codebase-mcp"
+version = "0.1.0"
+description = "Read-only Model Context Protocol server that lets AI coding agents search and read one repository"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=8", "mcp>=1.9"]
+
+[project.scripts]
+codebase-mcp = "codemcp.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["codemcp"]
